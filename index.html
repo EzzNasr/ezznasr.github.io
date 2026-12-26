@@ -346,7 +346,10 @@
     font-family:var(--mono); font-size:clamp(16px,1.7vw,20px); line-height:1.45;
     color:var(--copper-bright); margin:0 0 18px; max-width:24em; text-wrap:balance;
   }
-  .hero .lede{ color:var(--ink-dim); max-width:31em; margin:0; }
+  .hero .lede{ color:var(--ink-dim); max-width:34em; }
+  .hero .lede p{ margin:0 0 12px; }
+  .hero .lede strong{ color:var(--ink); font-weight:600; }
+  .about-copy p{ font-size:19px; max-width:34em; }
   .cta-row{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
   .hero-board{ margin:0 -40px 0 0; }
   .hero-board .viewer{ height:min(62vh,560px); }
@@ -501,7 +504,10 @@
     <div>
       <h1 id="hero-name">Ezz Nasr</h1>
       <p class="role">I build the app, the server behind it, and the circuit board underneath.</p>
-      <p class="lede">Computer and Communications Engineering at Alexandria University, with a concentration in AI. The work below is running, public or documented, so you can check it.</p>
+      <div class="lede">
+        <p><strong>I'd rather ship one complete system than five half-finished demos.</strong> My factory ERP is in daily use at a manufacturing business. My invoice tool went through three real versions, from a command-line script to a packaged app. My NFC lock went from a KiCad drawing and circuit simulations to a working prototype that opens with a card.</p>
+        <p>I write backend services in FastAPI, interfaces in React, and firmware in C++. I document all of it in LaTeX, the same way I'd write an engineering report, because a project nobody can read is a project nobody can trust.</p>
+      </div>
       <div class="cta-row">
         <a class="btn solid" href="#work">See the work</a>
         <a class="btn" href="mailto:ezznasrone@gmail.com">Email me</a>
@@ -679,8 +685,7 @@
       </div>
       <div class="about-grid">
         <div class="about-copy reveal">
-          <p><strong>I'd rather ship one complete system than five half-finished demos.</strong> My factory ERP is in daily use at a manufacturing business. My invoice tool went through three real versions, from a command-line script to a packaged app. My NFC lock went from a KiCad drawing and circuit simulations to a working prototype that opens with a card.</p>
-          <p>I write backend services in FastAPI, interfaces in React, and firmware in C++. I document all of it in LaTeX, the same way I'd write an engineering report, because a project nobody can read is a project nobody can trust.</p>
+          <p>Computer and Communications Engineering at Alexandria University, with a concentration in AI. The work above is running, public or documented, so you can check it.</p>
         </div>
         <div class="fact-panel frame reveal">
           <span class="tick-br"></span><span class="tick-bl"></span>
