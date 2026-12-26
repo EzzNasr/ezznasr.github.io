@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ezz Nasr : Problem Solver</title>
-<meta name="description" content="Ezz Nasr - Computer and Communications Engineer with a concentration in AI  and software engineer at Alexandria University. Full-stack apps, embedded systems, and PCB design projects.">
+<meta name="description" content="Ezz Nasr builds complete systems: a factory ERP in daily use, the Handasa teaching platform, and an NFC smart lock with its own circuit board. Computer and Communications Engineering, Alexandria University.">
 
 <!-- Canonical URL — tells Google this is the one true home for this page's content -->
 <link rel="canonical" href="https://ezznasr.dev/">
@@ -57,13 +57,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"/public/vendor/three/three.module.min.js"}}</script>
 <style>
   :root{
     --bg:#0B2318;
     --bg-soft:#0F2C1E;
     --panel:#123420;
     --line:#25523A;
-    --line-faint:rgba(201,151,76,0.14);
+    --line-faint:rgba(201,151,76,0.08);
     --copper:#C9974C;
     --copper-bright:#E3B168;
     --ink:#EDEAE0;
@@ -73,7 +74,7 @@
     --status-active:#8FB3D9;
     --mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --serif:'Source Serif 4', Georgia, serif;
-    --maxw:1080px;
+    --maxw:1180px;
     --beam-width: 3px;
   }
   *{box-sizing:border-box;}
@@ -155,7 +156,8 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:14px 0;
+    padding-top:14px;
+    padding-bottom:14px;
     gap:16px;
   }
   .titlebar .mark{
@@ -183,54 +185,6 @@
   }
   nav a{color:var(--ink-dim); text-decoration:none; transition:color .15s ease;}
   nav a:hover{color:var(--copper-bright);}
-  /* ---------- hero ---------- */
-  .hero{
-    padding:88px 0 64px;
-  }
-  .hero .tb-meta{
-    display:grid;
-    grid-template-columns:repeat(4,auto);
-    gap:0;
-    border:1px solid var(--line);
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:0.06em;
-    color:var(--ink-dim);
-    margin-bottom:40px;
-    width:fit-content;
-  }
-  .tb-meta div{
-    padding:8px 14px;
-    border-right:1px solid var(--line);
-  }
-  .tb-meta div:last-child{border-right:none;}
-  .tb-meta b{display:block; color:var(--copper); font-weight:600; margin-bottom:2px; font-size:10px;}
-  .hero h1{
-    font-size:clamp(42px,7vw,84px);
-    line-height:0.98;
-    margin-bottom:18px;
-    display: inline-block;
-    position: relative;
-  }
-  .hero .role{
-    font-family:var(--mono);
-    font-size:clamp(13px,2vw,16px);
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--copper-bright);
-    margin-bottom:26px;
-  }
-  .hero p.lede{
-    max-width:560px;
-    font-size:19px;
-    color:var(--ink-dim);
-  }
-  .hero .cta-row{
-    display:flex;
-    gap:14px;
-    margin-top:34px;
-    flex-wrap:wrap;
-  }
   .btn{
     font-family:var(--mono);
     font-size:12px;
@@ -246,9 +200,10 @@
   .btn.solid:hover{ background:var(--copper-bright); }
   .btn:not(.solid):hover{ background:rgba(201,151,76,0.12); }
   /* ---------- sections ---------- */
-  section{ padding:72px 0; border-top:1px solid var(--line); position: relative; }
+  section{ padding:88px 0; scroll-margin-top:48px; border-top:1px solid var(--line); position: relative; }
   .section-head{ margin-bottom:36px; position: relative; }
-  .section-head h2{ font-size:22px; margin-top:6px; }
+  .section-head h2{ font-size:clamp(24px,3vw,32px); line-height:1.15; text-wrap:balance; }
+  .section-head p{ color:var(--ink-dim); margin:12px 0 0; max-width:600px; }
   .about-grid{
     display:grid;
     grid-template-columns:280px 1fr;
@@ -288,14 +243,14 @@
     width:100%;
     border-collapse:collapse;
     font-family:var(--mono);
-    font-size:12.5px;
+    font-size:14px;
   }
   table.bom caption{
     text-align:left;
     font-size:11px;
     color:var(--ink-dim);
     letter-spacing:0.08em;
-    margin-bottom:10px;
+    padding:14px 12px 4px;
   }
   table.bom th{
     text-align:left;
@@ -316,57 +271,6 @@
   table.bom tr:hover td{ background:rgba(201,151,76,0.05); color:var(--ink); }
   table.bom td.ref{ color:var(--copper-bright); font-weight:600; white-space:nowrap; }
   table.bom td.item{ color:var(--ink); }
-  /* ---------- project modules ---------- */
-  .modules{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-  }
-  .module{ padding:22px 22px 20px; display:flex; flex-direction:column; gap:12px; }
-  .module-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-  .module h3{ font-size:15px; letter-spacing:0.04em; }
-  .stamp{
-    font-family:var(--mono);
-    font-size:10px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    padding:4px 8px;
-    border:1px solid currentColor;
-    white-space:nowrap;
-    flex:0 0 auto;
-  }
-  .stamp.shipped{ color:var(--status-shipped); }
-  .stamp.progress{ color:var(--status-progress); }
-  .stamp.active{ color:var(--status-active); }
-  .module p{ color:var(--ink-dim); font-size:15px; margin:0; }
-  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px; }
-  .chip{
-    font-family:var(--mono);
-    font-size:10.5px;
-    letter-spacing:0.04em;
-    color:var(--ink-dim);
-    border:1px solid var(--line);
-    padding:3px 8px;
-  }
-  .module-link{
-    font-family:var(--mono);
-    font-size:11.5px;
-    letter-spacing:0.06em;
-    text-decoration:none;
-    color:var(--copper-bright);
-  }
-  .module-link::after{ content:" \2192"; }
-  /* ---------- coursework tools ---------- */
-  .tools-row{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:16px;
-  }
-  .tool-card{ padding:16px; }
-  .tool-card .eyebrow{ display:block; margin-bottom:6px; }
-  .tool-card h4{ font-family:var(--mono); font-size:13px; margin:0 0 6px; color:var(--ink); text-transform:none; letter-spacing:0; }
-  .tool-card p{ margin:0; font-size:13.5px; color:var(--ink-dim); }
-  .tool-card a{ font-family:var(--mono); font-size:11px; text-decoration:none; }
   /* ---------- revision history ---------- */
   table.rev{ width:100%; border-collapse:collapse; }
   table.rev th{
@@ -393,16 +297,6 @@
   /* ---------- reveal on scroll ---------- */
   .reveal{ opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; }
   .reveal.in{ opacity:1; transform:translateY(0); }
-  /* ---------- responsive ---------- */
-  @media (max-width:760px){
-    .about-grid{ grid-template-columns:1fr; }
-    .modules{ grid-template-columns:1fr; }
-    .tools-row{ grid-template-columns:1fr; }
-    .tb-meta{ grid-template-columns:repeat(2,auto); }
-    nav{ display:none; }
-    table.bom{ font-size:11.5px; }
-    table.bom th:nth-child(4), table.bom td:nth-child(4){ display:none; }
-  }
   /* ---------- THE BEAM ---------- */
   #beam-container {
     position: absolute;
@@ -437,10 +331,153 @@
     filter: drop-shadow(0 0 10px var(--copper-bright));
     opacity: 0; /* Hidden until scroll starts */
   }
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    align-items:center;
+    gap:24px;
+    padding-top:48px;
+    padding-bottom:56px;
+  }
+  .hero h1{ font-size:clamp(46px,7vw,92px); line-height:0.95; margin-bottom:22px; }
+  .hero .role{
+    font-family:var(--mono); font-size:clamp(16px,1.7vw,20px); line-height:1.45;
+    color:var(--copper-bright); margin:0 0 18px; max-width:24em; text-wrap:balance;
+  }
+  .hero .lede{ color:var(--ink-dim); max-width:31em; margin:0; }
+  .cta-row{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+  .hero-board{ margin:0 -40px 0 0; }
+  .hero-board .viewer{ height:min(62vh,560px); }
+  .proof{
+    grid-column:1/-1;
+    list-style:none; margin:20px 0 0; padding:0;
+    display:grid; grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);
+  }
+  .proof li{ padding:18px 24px 0 0; color:var(--ink-dim); font-size:16px; line-height:1.45; }
+  .proof b{ display:block; font-family:var(--mono); font-weight:600; font-size:17px; color:var(--ink); }
+
+  /* ---------- 3D viewer ---------- */
+  .viewer{ position:relative; width:100%; }
+  .viewer canvas{ position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .5s ease; cursor:grab; touch-action:pan-y; }
+  .viewer canvas:active{ cursor:grabbing; }
+  .viewer .poster{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transition:opacity .4s ease; }
+  .viewer.is-live canvas{ opacity:1; }
+  .viewer.is-live .poster{ opacity:0; }
+  .viewer:focus-visible{ outline:2px solid var(--copper-bright); outline-offset:-2px; }
+  .layer-tag{
+    position:absolute; left:16px; top:-0.75em;
+    display:flex; align-items:center; gap:8px; margin-right:-16px;
+    font-family:var(--mono); font-size:12px; line-height:1.5; white-space:nowrap;
+    color:var(--ink); pointer-events:none; opacity:0; transition:opacity .3s ease;
+  }
+  .layer-tag::after{ content:""; flex:1; height:1px; background:var(--copper); opacity:.6; }
+  .viewer.is-exploded .layer-tag{ opacity:1; }
+  .view-note{ font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--ink-dim); margin:10px 0 0; }
+  .hero-board .view-note{ text-align:center; }
+  .tabs{ display:flex; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+  .tabs button{
+    font-family:var(--mono); font-size:13px; color:var(--ink-dim); background:none; cursor:pointer;
+    border:0; border-right:1px solid var(--line); padding:13px 18px; min-height:44px;
+  }
+  .tabs button:hover{ color:var(--ink); }
+  .tabs button[aria-pressed="true"]{ color:var(--bg); background:var(--copper); }
+
+  /* ---------- flagship projects ---------- */
+  .project{ padding:64px 0; border-top:1px solid var(--line); scroll-margin-top:48px; }
+  .project:first-of-type{ border-top:0; padding-top:8px; }
+  .project:last-of-type{ padding-bottom:0; }
+  .project-head{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px; margin-bottom:14px; }
+  .project h3{ font-size:clamp(24px,3.2vw,38px); line-height:1.1; text-wrap:balance; }
+  .split{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:52px; align-items:center; }
+  .project .sum{ font-size:19px; line-height:1.55; margin:0 0 18px; max-width:36em; }
+  .points{ margin:0 0 22px; padding:0; list-style:none; max-width:38em; }
+  .points li{ position:relative; padding:0 0 10px 22px; color:var(--ink-dim); font-size:16.5px; }
+  .points li::before{ content:""; position:absolute; left:0; top:.62em; width:8px; height:8px; border:1px solid var(--copper); }
+  .stamp{
+    font-family:var(--mono); font-size:12px; line-height:1.4; padding:4px 9px;
+    border:1px solid currentColor; white-space:nowrap;
+  }
+  .stamp.shipped{ color:var(--status-shipped); }
+  .stamp.progress{ color:var(--copper-bright); }
+  .madewith{ font-family:var(--mono); font-size:13px; line-height:1.6; color:var(--ink-dim); margin:0 0 18px; }
+  .links{ display:flex; flex-wrap:wrap; gap:8px 24px; font-family:var(--mono); font-size:14px; }
+  .links a{ text-underline-offset:4px; text-decoration-thickness:1px; padding:6px 0; }
+  .shot{ display:block; width:100%; height:auto; border:1px solid var(--line); background:#fff; }
+  .shots{ position:relative; margin:0; }
+  .shots .over{ position:absolute; box-shadow:0 14px 34px rgba(0,0,0,.45); }
+  .erp .shots{ padding:0 0 15% 0; }
+  .erp .main{ width:82%; }
+  .erp .over{ width:46%; right:0; bottom:0; }
+  .handasa .shots{ padding-right:13%; margin-bottom:40px; }
+  .handasa .over{ width:23%; right:0; bottom:-28px; }
+  .handasa .split{ align-items:start; }
+  .bench{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:52px; margin-top:28px; align-items:start; }
+  .bench .viewer{ height:min(66vh,540px); }
+  .bench figure{ margin:24px 0 0; }
+  .bench figcaption{ font-size:15px; color:var(--ink-dim); margin-top:8px; }
+
+  /* ---------- more builds ---------- */
+  .cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  .card{ display:grid; grid-template-rows:auto 1fr; }
+  .card .pic{ height:230px; overflow:hidden; border-bottom:1px solid var(--line); background:var(--panel); display:flex; align-items:center; justify-content:center; }
+  .card .pic img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+  .card .pic.fit img{ width:auto; max-width:88%; height:88%; object-fit:contain; object-position:center; }
+  .card .body{ padding:22px 24px 20px; display:flex; flex-direction:column; }
+  .card h3{ font-size:18px; line-height:1.3; margin-bottom:8px; text-transform:none; letter-spacing:0; }
+  .card p:not(.madewith){ margin:0 0 12px; color:var(--ink-dim); font-size:16px; }
+  .card .madewith{ margin-top:auto; margin-bottom:6px; }
+
+  table.index{ width:100%; border-collapse:collapse; }
+  table.index th{ text-align:left; font-family:var(--mono); font-size:13px; font-weight:600; color:var(--copper); padding:12px 16px; border-bottom:1px solid var(--line); }
+  table.index td{ padding:15px 16px; border-bottom:1px solid var(--line); vertical-align:top; font-size:16px; line-height:1.5; color:var(--ink-dim); }
+  table.index tr:last-child td{ border-bottom:0; }
+  table.index td:first-child{ font-family:var(--mono); font-size:14.5px; color:var(--ink); width:25%; }
+  table.index td:nth-child(3){ font-family:var(--mono); font-size:13px; width:24%; }
+  .index-title{ font-size:18px; margin:56px 0 16px; text-transform:none; letter-spacing:0; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero, .split, .bench{ grid-template-columns:minmax(0,1fr); }
+    .hero{ padding-top:36px; gap:8px; }
+    .hero-board{ margin:0 -28px; }
+    .cards{ grid-template-columns:minmax(0,1fr); }
+    .hero-board .viewer{ height:min(88vw,460px); }
+    .split,.bench{ gap:30px; }
+    .split .shots{ order:-1; }
+    .bench .viewer{ height:min(100vw,480px); }
+    .project{ padding:52px 0; }
+  }
+  @media (max-width:760px){
+    .wrap{ padding-left:20px; padding-right:20px; }
+    .hero-board{ margin:0 -20px; }
+    section{ padding:64px 0; }
+    .about-grid, .cards, .proof{ grid-template-columns:minmax(0,1fr); }
+    .proof li{ padding:14px 0; border-bottom:1px solid var(--line); }
+    .proof li:last-child{ border-bottom:0; }
+    nav{ gap:0 18px; font-size:13px; letter-spacing:0.02em; text-transform:none; }
+    nav a{ padding:8px 0; }
+    nav .opt{ display:none; }
+    .cta-row{ gap:10px; }
+    .btn{ padding:12px 14px; letter-spacing:0.04em; }
+    .tabs button{ flex:1 1 50%; border-bottom:1px solid var(--line); padding:12px 8px; }
+    .tabs{ border-bottom:0; }
+    .card .pic{ height:200px; }
+    table.bom td:nth-child(4), table.bom th:nth-child(4){ display:none; }
+    table.index thead, table.rev thead{ display:none; }
+    table.index tr, table.index td, table.rev tr, table.rev td{ display:block; width:auto !important; }
+    table.index td, table.rev td{ border:0; padding:2px 18px; }
+    table.index td:first-child, table.rev td:first-child{ padding-top:16px; }
+    table.index td:last-child, table.rev td:last-child{ padding-bottom:16px; }
+    table.index tr, table.rev tr{ border-bottom:1px solid var(--line); }
+    #beam-container{ display:none; }
+  }
 </style>
 </head>
 <body>
-<div id="beam-container">
+<div id="beam-container" aria-hidden="true">
   <svg id="beam-svg">
     <path id="beam-path" class="beam-path" d="" />
     <circle id="beam-head" class="beam-head" r="4" cx="-10" cy="-10" />
@@ -450,10 +487,10 @@
   <div class="wrap titlebar">
     <a href="#top" class="mark"><span class="dot"></span> EZZ NASR</a>
     <nav>
-      <a href="#about">About</a>
-      <a href="#stack">Stack</a>
       <a href="#work">Work</a>
-      <a href="#history">History</a>
+      <a class="opt" href="#more">More builds</a>
+      <a class="opt" href="#stack">Stack</a>
+      <a class="opt" href="#about">About</a>
       <a href="resume.html">Resume</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -461,160 +498,202 @@
 </header>
 <main id="top">
   <div class="wrap hero">
-    <div class="tb-meta">
-      <div><b>Dwg No.</b>EN-2026-01</div>
-      <div><b>Rev</b>2026.07</div>
-      <div><b>Scale</b>1:1</div>
-      <div><b>Sheet</b>1 of 1</div>
-    </div>
-    <h1 id="hero-name">Ezz Nasr</h1>
-    <div class="role"> Software &nbsp;/&nbsp; Hardware &nbsp;/&nbsp; Real World Systems</div>
-    <p class="lede">Ezz Nasr is a Computer and Communications engineer &amp; with a concentration in AI engineering  and software engineer who builds complete systems end to end: the API and the database behind it, the interface on top, and, when the project calls for it, the circuit board underneath. Everything below is public or documented, so it can be checked, not just read.</p>
-    <div class="cta-row">
-      <a class="btn solid" href="#work">See the work</a>
-      <a class="btn" href="mailto:ezznasrone@gmail.com">Email me</a>
-      <a class="btn" href="https://github.com/EzzNasr" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-  <section id="about">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">01 &nbsp;/&nbsp; About</span>
-        <h2>Who's building this</h2>
+    <div>
+      <h1 id="hero-name">Ezz Nasr</h1>
+      <p class="role">I build the app, the server behind it, and the circuit board underneath.</p>
+      <p class="lede">Computer and Communications Engineering at Alexandria University, with a concentration in AI. The work below is running, public or documented, so you can check it.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="#work">See the work</a>
+        <a class="btn" href="mailto:ezznasrone@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/EzzNasr" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p><strong>I'd rather ship one complete system than five half-finished demos.</strong> My main project, a factory ERP, is already running in daily use at a manufacturing business. My invoice tool went through three real iterations, from a command-line script to a published web app. My NFC lock exists as an actual soldered board, routed in KiCad and verified in Falstad before it ever ran firmware.</p>
-          <p>I write backend services in FastAPI, interfaces in React, and firmware in C++. I document all of it in LaTeX, the same way I'd write an engineering report, because a project nobody can read is a project nobody can trust.</p>
+    </div>
+    <div class="hero-board">
+      <div class="viewer" data-viewer="board" tabindex="0" role="img" aria-label="3D model of the NFC Smart Lock circuit board. Drag, or use the arrow keys, to turn it.">
+        <img class="poster" src="images/work/nfc-pcb-poster.webp" alt="" width="1200" height="1000">
+      </div>
+      <p class="view-note">My <a href="#nfc-lock">NFC Smart Lock</a> board, straight from KiCad. Drag to turn it.</p>
+    </div>
+    <ul class="proof">
+      <li><b>Factory ERP</b> Used every day by a 20-person manufacturer, 200+ invoices so far.</li>
+      <li><b>Handasa</b> A live teaching platform for students, teachers and their assistants.</li>
+      <li><b>71st of 365 teams</b> ICPC ECPC Qualifications 2026.</li>
+    </ul>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Selected work</h2></div>
+
+      <article class="project erp" id="erp">
+        <div class="split">
+          <div class="reveal">
+            <div class="project-head"><h3>Factory ERP</h3><span class="stamp shipped">In daily use</span></div>
+            <p class="sum">One system that replaced a factory's folder of per-customer Excel files.</p>
+            <ul class="points">
+              <li>Invoicing, stock, customer balances, payroll, expenses and returns share one database.</li>
+              <li>Every sale prints two PDFs: one for the client, and one for management with the profit on it.</li>
+              <li>Runs on the factory's own computer. No cloud and no monthly bill.</li>
+            </ul>
+            <p class="madewith">FastAPI, React, TypeScript, SQLite</p>
+            <div class="links"><a href="https://github.com/EzzNasr/full_factory_management_system" target="_blank" rel="noopener">Source on GitHub</a><a href="https://github.com/EzzNasr/full_factory_management_system/releases/latest" target="_blank" rel="noopener">Download for Windows</a></div>
+          </div>
+          <div class="shots reveal">
+            <img class="shot main" src="images/work/erp-dashboard.webp" width="1040" height="880" alt="The ERP dashboard with gross, net and estimated profit, best-selling products and top customers, using sample data" loading="lazy">
+            <img class="shot over" src="images/work/erp-invoice.webp" width="800" height="532" alt="The invoice wizard, on the step that picks a customer and a price tier" loading="lazy">
+          </div>
         </div>
-        <div class="fact-panel frame reveal">
-          <span class="tick-br"></span><span class="tick-bl"></span>
-          <!-- TODO: replace src with your real photo at /images/ezz-nasr.jpg (matches the JSON-LD and og:image above).
-               Keep the alt text as your full name — that's the caption Google Images indexes it under. -->
-          <img src="images/ezz-nasr.jpg" alt="Ezz Nasr" class="portrait" width="240" height="240" loading="lazy">
-          <dl>
-            <dt>School</dt><dd> Faculty of Engineering · Alexandria University</dd>
-            <dt>Major</dt><dd>Computer Communications &amp; AI</dd>
-            <dt>Year</dt><dd>Third year</dd>
-            <dt>Graduating</dt><dd>2028</dd>
-            <dt>Scholarship</dt><dd>DEPI Scholarship, Ministry of Education</dd>
-            <dt>Current Focus</dt><dd>AWS Certified Cloud Practitioner, target Oct 2026</dd>
-          </dl>
+      </article>
+
+      <article class="project handasa" id="handasa">
+        <div class="shots reveal">
+          <img class="shot" src="images/work/handasa-home.webp" width="1280" height="800" alt="The Handasa home page with programming, math, science and English" loading="lazy">
+          <img class="shot over" src="images/work/handasa-followup.webp" width="390" height="690" alt="The follow-up page on a phone, listing which parents to contact, with sample data" loading="lazy">
         </div>
+        <div class="split">
+          <div class="reveal">
+            <div class="project-head"><h3>Handasa</h3><span class="stamp shipped">Live</span></div>
+            <p class="sum">A teaching platform I designed, built and run: lessons, quizzes, homework, and the staff tools behind them.</p>
+            <p class="madewith">JavaScript, Google Apps Script, Google Sheets, Python, Telegram</p>
+            <div class="links"><a href="https://teaching.ezznasr.dev/" target="_blank" rel="noopener">Open Handasa</a><a href="https://github.com/EzzNasr/teaching.ezznasr.dev" target="_blank" rel="noopener">Source on GitHub</a></div>
+          </div>
+          <ul class="points reveal">
+            <li>Students watch, solve and hand in work. Teachers grade photos of written answers next to the model answer.</li>
+            <li>A phone page tells staff which parents to contact today, with the message already written.</li>
+            <li>The owner, teachers and assistants each see only what their role allows, and the server checks every request.</li>
+            <li>A desktop app turns a lesson into its page, quiz and answer key.</li>
+            <li>More than 200 registered tests run on every push.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project" id="nfc-lock">
+        <div class="project-head reveal"><h3>NFC Smart Lock</h3><span class="stamp progress">Working prototype</span></div>
+        <p class="sum reveal">An NFC card lock for doors and drawers. I did all of it myself: the circuit, the board, the ESP32 firmware and the 3D-printed lock that the servo drives.</p>
+        <div class="bench">
+          <div class="reveal">
+            <div class="frame">
+              <span class="tick-br"></span><span class="tick-bl"></span>
+              <div class="tabs" role="group" aria-label="Choose a 3D view">
+                <button type="button" data-view="layers" aria-pressed="true">Layers</button>
+                <button type="button" data-view="board" aria-pressed="false">Board</button>
+                <button type="button" data-view="lock" aria-pressed="false">Sliding lock</button>
+                <button type="button" data-view="bracket" aria-pressed="false">Servo bracket</button>
+              </div>
+              <div class="viewer" id="bench-viewer" data-viewer="layers" tabindex="0" role="img" aria-label="3D view of the lock's circuit board pulled apart into its layers. Drag, or use the arrow keys, to turn it.">
+                <img class="poster" src="images/work/nfc-layers-poster.webp" alt="" width="1200" height="1000" loading="lazy">
+              </div>
+            </div>
+            <p class="view-note" id="bench-note">Board revision 2, 80 × 98.5 mm, two copper layers. The ESP32 module is simplified.</p>
+          </div>
+          <div class="reveal">
+            <ul class="points">
+              <li>A saved card unlocks, and the next tap locks. Unknown cards get three beeps.</li>
+              <li>Cards are stored as SHA-256 hashes and survive a power cut.</li>
+              <li>It also opens from a web page, or from Apple Home and Siri.</li>
+              <li>Simulating the first board showed that a misplaced capacitor would have stopped the servo. Revision 2 fixes it.</li>
+            </ul>
+            <p class="madewith">C++, ESP32, PN532, KiCad, ngspice, 3D printing</p>
+            <div class="links"><a href="https://github.com/EzzNasr/NFC-Door-Lock" target="_blank" rel="noopener">Source and board files</a><a href="https://github.com/EzzNasr/NFC-Door-Lock/blob/HEAD/Documentation/Project_Report.pdf" target="_blank" rel="noopener">Project report</a></div>
+            <figure>
+              <img class="shot" src="images/work/nfc-breadboard.webp" width="1200" height="432" alt="The lock's circuit on a breadboard, with an ESP32, LEDs and a buzzer" loading="lazy">
+              <figcaption>The first breadboard build. The breadboard version is tested; revision 2 passes KiCad's checks and has not been manufactured yet.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>More builds</h2></div>
+      <div class="cards">
+        <article class="card frame reveal"><span class="tick-br"></span><span class="tick-bl"></span>
+          <div class="pic fit"><img src="images/work/invoice-quantity.webp" width="700" height="560" alt="The invoice app warning that a quantity is higher than the stock" loading="lazy"></div>
+          <div class="body"><h3>Invoice App V2</h3>
+            <p>The app the ERP grew out of. It began as a command-line script and became a packaged Windows app used for real client invoices.</p>
+            <p class="madewith">Python, FastAPI, React, SQLite</p>
+            <div class="links"><a href="https://github.com/EzzNasr/the_invoice_app_V2" target="_blank" rel="noopener">Source</a><a href="https://github.com/EzzNasr/The-invoice-app" target="_blank" rel="noopener">Version 1</a></div></div>
+        </article>
+        <article class="card frame reveal"><span class="tick-br"></span><span class="tick-bl"></span>
+          <div class="pic fit"><img src="images/work/attendance.webp" width="456" height="420" alt="The attendance dashboard, ready to start a lecture and show its QR code" loading="lazy"></div>
+          <div class="body"><h3>Lecture attendance</h3>
+            <p>Students scan a QR code that changes every 10 seconds. The page checks their phone and location, and the teacher reviews anything unusual.</p>
+            <p class="madewith">JavaScript, Google Apps Script, HMAC tokens</p>
+            <div class="links"><a href="https://github.com/EzzNasr/teaching.ezznasr.dev/tree/HEAD/docs/attendance" target="_blank" rel="noopener">How it works</a></div></div>
+        </article>
+        <article class="card frame reveal"><span class="tick-br"></span><span class="tick-bl"></span>
+          <div class="pic"><img src="images/work/pc2.webp" width="910" height="764" alt="The extension's PC² style window for submitting a solution" loading="lazy"></div>
+          <div class="body"><h3>Codeforces to PC² extension</h3>
+            <p>Turns a Codeforces contest into the PC² screen used at ICPC, so practice feels like the real contest. I contribute to this open-source project; it was created by AbdoSleem552.</p>
+            <p class="madewith">JavaScript, browser extension</p>
+            <div class="links"><a href="https://github.com/AbdoSleem552/Codeforces-PC2-Interface" target="_blank" rel="noopener">Original project</a><a href="https://github.com/EzzNasr/Codeforces-to-ICPC-Extension" target="_blank" rel="noopener">My fork</a></div></div>
+        </article>
+      </div>
+      <h3 class="index-title reveal">Smaller tools</h3>
+      <div class="frame reveal">
+        <span class="tick-br"></span><span class="tick-bl"></span>
+        <table class="index">
+          <thead><tr><th>Project</th><th>What it does</th><th>Made with</th></tr></thead>
+          <tbody>
+            <tr><td>Smart Hospital</td><td>Hospital management app built by a team of four. I seeded the shared core and wrote pharmacy and billing: stock, dispensing, invoices, payments. <a href="https://github.com/Refaat29/Final-Project-Prog-2" target="_blank" rel="noopener">Repo</a></td><td>Java 17, Swing</td></tr>
+            <tr><td>Matrix Wizard</td><td>Matrix operations solver for linear algebra. <a href="https://github.com/EzzNasr/Matrix_Wizard_by-EzzNasr" target="_blank" rel="noopener">Repo</a></td><td>Python</td></tr>
+            <tr><td>Inference</td><td>Automates rules-of-inference proofs for discrete structures. <a href="https://github.com/EzzNasr/Inference" target="_blank" rel="noopener">Repo</a></td><td>Python</td></tr>
+            <tr><td>Engineering Prep Year</td><td>Prep-year study resources in one place. <a href="https://github.com/EzzNasr/Engineering-Prep-Year" target="_blank" rel="noopener">Repo</a></td><td>Astro</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
   <section id="stack">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">02 &nbsp;/&nbsp; Tech Stack</span>
-        <h2>The Bill of Materials (Tech Stack)</h2>
+        <h2>Tech stack</h2>
       </div>
       <div class="frame reveal">
         <span class="tick-br"></span><span class="tick-bl"></span>
         <table class="bom">
-          <caption>Core technical dependencies</caption>
+          <caption>Bill of materials</caption>
           <thead>
             <tr><th>Ref</th><th>Item</th><th>Function</th><th>Status</th></tr>
           </thead>
           <tbody>
             <tr><td class="ref">U1</td><td class="item">C · C++ · Python · Java · JavaScript · SQL</td><td>Languages</td><td>DSA coursework was in C; C++ carries the projects</td></tr>
-            <tr><td class="ref">U2</td><td class="item">FastAPI · REST APIs · Auth · PDF generation</td><td>Backend</td><td></td></tr>
-            <tr><td class="ref">U3</td><td class="item">React · Vite · HTML5 · CSS3</td><td>Frontend</td><td>Interfaces for the backend services</td></tr>
-            <tr><td class="ref">U4</td><td class="item">SQLite </td><td>Database</td><td></td></tr>
+            <tr><td class="ref">U2</td><td class="item">FastAPI · Google Apps Script · REST APIs · Auth · PDF generation</td><td>Backend</td><td>Services behind the ERP and Handasa</td></tr>
+            <tr><td class="ref">U3</td><td class="item">React · TypeScript · Vite · HTML5 · CSS3</td><td>Frontend</td><td>Interfaces for the backend services</td></tr>
+            <tr><td class="ref">U4</td><td class="item">SQLite · Google Sheets</td><td>Database</td><td>SQLite for the ERP, Sheets behind Handasa</td></tr>
             <tr><td class="ref">U5</td><td class="item">ESP32 · Arduino · KiCad · Falstad</td><td>Embedded / Hardware</td><td>Firmware through PCB layout and simulation</td></tr>
             <tr><td class="ref">U6</td><td class="item">LaTeX · Git · GitHub · VS Code</td><td>Docs / Tools</td><td>Reports, version control, day to day work</td></tr>
             <tr><td class="ref">C1</td><td class="item">AWS Certified Cloud Practitioner</td><td>Certification</td><td>In Progress</td></tr>
-            <tr><td class="ref">C2</td><td class="item">DEPI Scholarship</td><td>Scholarship</td><td>Ministry of Education, accepted</td></tr>
+            <tr><td class="ref">C2</td><td class="item">DEPI Scholarship</td><td>Scholarship</td><td>Ministry of Communications and IT</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
-  <section id="work">
+  <section id="about">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">03 &nbsp;/&nbsp; Work</span>
-        <h2>Featured projects</h2>
+        <h2>Who's building this</h2>
       </div>
-      <div class="modules">
-        <div class="module frame reveal">
-          <span class="tick-br"></span><span class="tick-bl"></span>
-          <div class="module-top">
-            <h3>Factory ERP System</h3>
-            <span class="stamp shipped">Shipped</span>
-          </div>
-          <p>Full-scale manufacturing management system for a real factory. Handles production tracking, inventory, and cost analysis.</p>
-          <div class="chips">
-            <span class="chip">FastAPI</span><span class="chip">React</span>
-          </div>
-          <a class="module-link" href="https://github.com/EzzNasr/full_factory_management_system" target="_blank" rel="noopener">View repo</a>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p><strong>I'd rather ship one complete system than five half-finished demos.</strong> My factory ERP is in daily use at a manufacturing business. My invoice tool went through three real versions, from a command-line script to a packaged app. My NFC lock went from a KiCad drawing and circuit simulations to a working prototype that opens with a card.</p>
+          <p>I write backend services in FastAPI, interfaces in React, and firmware in C++. I document all of it in LaTeX, the same way I'd write an engineering report, because a project nobody can read is a project nobody can trust.</p>
         </div>
-        <div class="module frame reveal">
+        <div class="fact-panel frame reveal">
           <span class="tick-br"></span><span class="tick-bl"></span>
-          <div class="module-top">
-            <h3>NFC Smart Lock</h3>
-            <span class="stamp shipped">Shipped</span>
-          </div>
-          <p>Hardware security system using NFC authentication. Custom PCB design, routed for production and running custom C++ firmware.</p>
-          <div class="chips">
-            <span class="chip">C++</span><span class="chip">KiCad</span><span class="chip">Embedded</span>
-          </div>
-          <a class="module-link" href="https://github.com/EzzNasr/NFC-Door-Lock" target="_blank" rel="noopener">View repo</a>
-        </div>
-        <div class="module frame reveal">
-          <span class="tick-br"></span><span class="tick-bl"></span>
-          <div class="module-top">
-            <h3>Invoice Tool V2</h3>
-            <span class="stamp shipped">Shipped</span>
-          </div>
-          <p>Professional billing system that evolved from a CLI script to a full web application. Used for real-world client invoicing.</p>
-          <div class="chips">
-            <span class="chip">Python</span><span class="chip">React</span><span class="chip">Vercel</span>
-          </div>
-          <a class="module-link" href="https://github.com/EzzNasr/the_invoice_app_V2" target="_blank" rel="noopener">View repo</a>
-        </div>
-        <div class="module frame reveal">
-          <span class="tick-br"></span><span class="tick-bl"></span>
-          <div class="module-top">
-            <h3>Competitive Programming</h3>
-            <span class="stamp active">Active</span>
-          </div>
-          <p>Ongoing algorithmic training on the ICPC track in C++: graphs, trees, dynamic programming, greedy algorithms, and number theory.</p>
-          <div class="chips">
-            <span class="chip">C++</span><span class="chip">STL</span><span class="chip">ICPC / ECPC</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="tools">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">04 &nbsp;/&nbsp; Smaller builds</span>
-        <h2>Coursework support tools</h2>
-      </div>
-      <div class="tools-row">
-        <div class="tool-card frame reveal">
-          <span class="tick-br"></span><span class="tick-bl"></span>
-          <span class="eyebrow">Linear Algebra</span>
-          <h4>Matrix Wizard</h4>
-          <p>A matrix operations solver, written in Python.</p>
-          <a href="https://github.com/EzzNasr/Matrix_Wizard_by-EzzNasr" target="_blank" rel="noopener">Repo →</a>
-        </div>
-        <div class="tool-card frame reveal">
-          <span class="tick-br"></span><span class="tick-bl"></span>
-          <span class="eyebrow">Discrete Structures</span>
-          <h4>Inference</h4>
-          <p>Automates rules of inference proofs, written in Python.</p>
-          <a href="https://github.com/EzzNasr/Inference" target="_blank" rel="noopener">Repo →</a>
-        </div>
-        <div class="tool-card frame reveal">
-          <span class="tick-br"></span><span class="tick-bl"></span>
-          <span class="eyebrow">Prep Year</span>
-          <h4>Engineering Prep Year</h4>
-          <p>Consolidates prep-year study resources into one place.</p>
-          <a href="https://github.com/EzzNasr/Engineering-Prep-Year" target="_blank" rel="noopener">Repo →</a>
+          <img src="images/ezz-nasr.jpg" alt="Ezz Nasr" class="portrait" width="240" height="240" loading="lazy">
+          <dl>
+            <dt>School</dt><dd> Faculty of Engineering · Alexandria University</dd>
+            <dt>Major</dt><dd>Computer Communications &amp; AI</dd>
+            <dt>Year</dt><dd>Third year</dd>
+            <dt>Graduating</dt><dd>2028</dd>
+            <dt>Scholarship</dt><dd>DEPI Scholarship, Ministry of Communications and Information Technology</dd>
+            <dt>Competitive programming</dt><dd>71st of 365 teams, ECPC Qualifications 2026</dd>
+            <dt>Current Focus</dt><dd>AWS Certified Cloud Practitioner</dd>
+          </dl>
         </div>
       </div>
     </div>
@@ -622,7 +701,6 @@
   <section id="history">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">05 &nbsp;/&nbsp; History</span>
         <h2>Journey </h2>
       </div>
       <div class="frame reveal" style="padding:22px;">
@@ -632,7 +710,7 @@
           <tbody>
             <tr><td class="rev-id">2024.0</td><td class="rev-date">2024</td><td class="rev-note">Started programming seriously.</td></tr>
             <tr><td class="rev-id">2025.0</td><td class="rev-date">2025</td><td class="rev-note">Shipped the first invoice app iteration. Began work on the Factory ERP.</td></tr>
-            <tr><td class="rev-id">2026.0</td><td class="rev-date">2026</td><td class="rev-note">Invoice App V2 shipped. Factory ERP reached feature-complete and went into production use. Built the NFC Smart Lock, from PCB to firmware. Accepted into the DEPI Scholarship. Started ICPC prep and AWS certification study.</td></tr>
+            <tr><td class="rev-id">2026.0</td><td class="rev-date">2026</td><td class="rev-note">Invoice App V2 shipped. Factory ERP reached feature-complete and went into production use. Launched the Handasa teaching platform. Built the NFC Smart Lock prototype: board design, firmware and printed parts. Accepted into the DEPI Scholarship. Started ICPC prep and AWS certification study.</td></tr>
             <tr><td class="rev-id">2028.0</td><td class="rev-date">Expected</td><td class="rev-note">Graduation. Looking toward a Master's in Germany.</td></tr>
           </tbody>
         </table>
@@ -643,7 +721,6 @@
 <footer id="contact">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">06 &nbsp;/&nbsp; Contact</span>
       <h2>Get in touch</h2>
     </div>
     <div class="footer-grid reveal">
@@ -652,7 +729,7 @@
         <a href="https://www.linkedin.com/in/EzzNasr" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/EzzNasr" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div class="footer-note">Dwg No. EN-2026-01 &nbsp;·&nbsp; Rev 2026.07 &nbsp;·&nbsp; ezznasr.dev</div>
+      <div class="footer-note">Dwg No. EN-2026-01 &nbsp;·&nbsp; Rev 2026.12 &nbsp;·&nbsp; ezznasr.dev</div>
     </div>
   </div>
 </footer>
@@ -665,139 +742,71 @@
     } else {
       var io = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
-          if(entry.isIntersecting){
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          }
+          if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.08 });
       els.forEach(function(el){ io.observe(el); });
     }
-    // --- THE BEAM LOGIC ---
-    const beamPath = document.getElementById('beam-path');
-    const beamHead = document.getElementById('beam-head');
-    const heroName = document.getElementById('hero-name');
-    const sections = document.querySelectorAll('section');
-    const footer = document.querySelector('footer');
-    
-    function generatePath() {
-      const nameRect = heroName.getBoundingClientRect();
-      const scrollY = window.scrollY;
-      const winWidth = window.innerWidth;
-      const isMobile = winWidth < 760;
-      // Start point: right side of the name "Ezz Nasr"
-      let startX = nameRect.right + window.scrollX;
-      let startY = nameRect.top + scrollY + (nameRect.height / 2);
-      let d = `M ${startX} ${startY}`;
-      
-      // Routing points
-      let currentX = startX;
-      let currentY = startY;
-      // 1. Move right from name
-      let p1X = currentX + (isMobile ? 20 : 50);
-      d += ` L ${p1X} ${currentY}`;
-      currentX = p1X;
-      // 2. 45 degree down-right to a vertical spine
-      // Spine position: Left side of the wrap container
-      const wrap = document.querySelector('.wrap');
-      const wrapRect = wrap.getBoundingClientRect();
-      let spineX = wrapRect.left + window.scrollX + (isMobile ? 10 : 15);
-      let angleDist = Math.abs(currentX - spineX);
-      d += ` L ${spineX} ${currentY + angleDist}`;
-      currentX = spineX;
-      currentY += angleDist;
-      // 3. Route through sections
-      sections.forEach((section) => {
-        const sectionHead = section.querySelector('.section-head');
-        if (!sectionHead) return;
-        
-        const headRect = sectionHead.getBoundingClientRect();
-        const headY = headRect.top + scrollY + (headRect.height / 2);
-        // Vertical down to just above section head
-        d += ` L ${currentX} ${headY - 20}`;
-        currentY = headY - 20;
-        // 45 degree into the section head
-        d += ` L ${currentX + 20} ${headY}`;
-        currentX += 20;
-        currentY = headY;
-        // Small horizontal tick into content
-        d += ` L ${currentX + 15} ${currentY}`;
-        
-        // Return to spine with 45 degree
-        d += ` L ${currentX} ${currentY}`; 
-        d += ` L ${currentX - 20} ${currentY + 20}`;
-        currentX -= 20;
-        currentY += 20;
+
+    // --- The beam: a copper trace down the left margin that branches to each heading ---
+    var path = document.getElementById('beam-path'), dot = document.getElementById('beam-head');
+    var length = 0, queued = false;
+    function route(){
+      var wrap = document.querySelector('#work .wrap').getBoundingClientRect();
+      var x = wrap.left + 6, top = window.scrollY;
+      var y = document.querySelector('.proof').getBoundingClientRect().bottom + top + 8;
+      var d = 'M ' + x + ' ' + y;
+      document.querySelectorAll('.section-head h2, .project h3').forEach(function(h){
+        var r = h.getBoundingClientRect(), hy = r.top + top + r.height / 2;
+        d += ' L ' + x + ' ' + (hy - 10) + ' L ' + (x + 10) + ' ' + hy + ' L ' + (x + 15) + ' ' + hy +
+             ' L ' + (x + 10) + ' ' + hy + ' L ' + x + ' ' + (hy + 10);
       });
-      // 4. Final vertical to footer
-      const footerRect = footer.getBoundingClientRect();
-      const footerY = footerRect.top + scrollY + 40;
-      d += ` L ${currentX} ${footerY}`;
-      
-      // 5. Route into footer links
-      const footerLinks = document.querySelector('.footer-links');
-      if (footerLinks) {
-        const linksRect = footerLinks.getBoundingClientRect();
-        const linksY = linksRect.top + scrollY + (linksRect.height / 2);
-        d += ` L ${currentX} ${linksY - 20}`;
-        d += ` L ${currentX + 20} ${linksY}`;
-        d += ` L ${currentX + 40} ${linksY}`;
-      }
-      return d;
+      path.setAttribute('d', d);
+      length = path.getTotalLength();
+      path.style.strokeDasharray = length;
+      draw();
     }
-    function updateBeam() {
-      const d = generatePath();
-      beamPath.setAttribute('d', d);
-      const pathLength = beamPath.getTotalLength();
-      beamPath.style.strokeDasharray = pathLength;
-      
-      const scrollY = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight;
-      const winHeight = window.innerHeight;
-      
-      // Progress calculation: 0 at top, 1 at bottom
-      let progress = scrollY / (docHeight - winHeight);
-      progress = Math.max(0, Math.min(1, progress));
-      
-      // Apply a multiplier to make the beam lead the scroll
-      const drawLength = pathLength * Math.min(progress * 1.2, 1);
-      
-      beamPath.style.strokeDashoffset = pathLength - drawLength;
-      if (drawLength > 0) {
-        const headPoint = beamPath.getPointAtLength(drawLength);
-        beamHead.setAttribute('cx', headPoint.x);
-        beamHead.setAttribute('cy', headPoint.y);
-        beamHead.style.opacity = 1;
-      } else {
-        beamHead.style.opacity = 0;
-      }
+    function draw(){
+      queued = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var n = length * Math.min(1, Math.max(0, scrollY / max) * 1.1);
+      path.style.strokeDashoffset = length - n;
+      dot.style.opacity = n > 0 ? 1 : 0;
+      if(n > 0){ var p = path.getPointAtLength(n); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); }
     }
-    // Use ResizeObserver for more robust updates
-    const ro = new ResizeObserver(() => {
-      updateBeam();
-    });
-    ro.observe(document.body);
-    window.addEventListener('scroll', updateBeam, { passive: true });
-    
-    // Initial setup
-    function init() {
-      const d = generatePath();
-      beamPath.setAttribute('d', d);
-      const pathLength = beamPath.getTotalLength();
-      
-      // Set initial hidden state
-      beamPath.style.strokeDasharray = pathLength;
-      beamPath.style.strokeDashoffset = pathLength;
-      
-      // Small delay to ensure layout is stable before first draw
-      setTimeout(updateBeam, 50);
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
+    new ResizeObserver(route).observe(document.body);
+    addEventListener('scroll', function(){ if(!queued){ queued = true; requestAnimationFrame(draw); } }, { passive: true });
   })();
+</script>
+<script type="module">
+  // The 3D code loads only when a viewer is near the screen. Without WebGL the still picture stays.
+  const notes = {
+    layers: 'Board revision 2, 80 × 98.5 mm, two copper layers. The ESP32 module is simplified.',
+    board: 'Board revision 2 with its parts. The servo and card reader plug in by cable. The ESP32 module is simplified.',
+    lock: 'The 3D-printed sliding lock, laid out as it prints. The longest part is 94 mm.',
+    bracket: 'The 3D-printed bracket that holds the servo in place.'
+  };
+  const labels = {
+    layers: "3D view of the lock's circuit board pulled apart into its layers.",
+    board: "3D view of the lock's circuit board with its parts.",
+    lock: '3D view of the printed sliding lock.',
+    bracket: '3D view of the printed servo bracket.'
+  };
+  const start = el => el.ready ??= import('/public/js/viewer.js').then(m => m.mount(el));
+  const near = new IntersectionObserver(items => items.forEach(i => {
+    if (i.isIntersecting) { near.unobserve(i.target); start(i.target).catch(e => console.warn('3D view unavailable', e)); }
+  }), { rootMargin: '300px' });
+  document.querySelectorAll('[data-viewer]').forEach(el => near.observe(el));
+
+  const bench = document.getElementById('bench-viewer');
+  const tabs = document.querySelectorAll('[data-view]');
+  tabs.forEach(b => b.addEventListener('click', async () => {
+    const view = b.dataset.view;
+    try { await (await start(bench)).show(view); } catch { return; }
+    tabs.forEach(o => o.setAttribute('aria-pressed', o === b));
+    document.getElementById('bench-note').textContent = notes[view];
+    bench.setAttribute('aria-label', labels[view] + ' Drag, or use the arrow keys, to turn it.');
+  }));
 </script>
 </body>
 </html>
